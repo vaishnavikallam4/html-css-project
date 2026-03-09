@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MediCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="patient-dashboard.html">Dashboard</a></li>
+                <li><a href="doctor-list.html">Find Doctors</a></li>
+                <li><a href="appointment-history.html">My Appointments</a></li>
+                <li><a href="upload-report.html">Reports</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Form -->
+    <div class="form-container">
+        <div class="form-wrapper" style="max-width: 700px;">
+            <div class="form-header">
+                <i class="fas fa-calendar-check"></i>
+                <h2>Book Your Appointment</h2>
+                <p>Fill in the details to schedule your appointment</p>
+            </div>
+            
+            <div id="alert-container"></div>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="appointmentType">
+                        <i class="fas fa-notes-medical"></i> Appointment Type
+                    </label>
+                    <select id="appointmentType" name="appointmentType" required onchange="updatePriority()">
+                        <option value="">Select Type</option>
+                        <option value="regular">Regular Consultation</option>
+                        <option value="followup">Follow-up Visit</option>
+                        <option value="emergency">Emergency (Priority)</option>
+                    </select>
+                </div>
+
+                <div id="emergencyAlert" style="display: none;" class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Emergency Appointment:</strong> You will be given priority in the queue. Additional charges may apply.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">
+                        <i class="fas fa-stethoscope"></i> Select Specialization
+                    </label>
+                    <select id="specialization" name="specialization" required onchange="loadDoctorsBySpecialization()">
+                        <option value="">Choose Specialization</option>
+                        <option value="Cardiologist">Cardiologist</option>
+                        <option value="Dentist">Dentist</option>
+                        <option value="Neurologist">Neurologist</option>
+                        <option value="Dermatologist">Dermatologist</option>
+                        <option value="Pediatrician">Pediatrician</option>
+                        <option value="Orthopedic">Orthopedic Surgeon</option>
+                        <option value="ENT">ENT Specialist</option>
+                        <option value="Gynecologist">Gynecologist</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctor">
+                        <i class="fas fa-user-md"></i> Select Doctor
+                    </label>
+                    <select id="doctor" name="doctor" required>
+                        <option value="">First select specialization</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentDate">
+                        <i class="fas fa-calendar"></i> Appointment Date
+                    </label>
+                    <input 
+                        type="date" 
+                        id="appointmentDate" 
+                        name="appointmentDate" 
+                        required
+                        onchange="loadAvailableSlots()"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="timeSlot">
+                        <i class="fas fa-clock"></i> Select Time Slot
+                    </label>
+                    <select id="timeSlot" name="timeSlot" required>
+                        <option value="">Select date first</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="symptoms">
+                        <i class="fas fa-notes-medical"></i> Symptoms / Reason for Visit
+                    </label>
+                    <textarea 
+                        id="symptoms" 
+                        name="symptoms" 
+                        placeholder="Describe your symptoms or reason for consultation..." 
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientPhone">
+                        <i class="fas fa-phone"></i> Contact Number
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="patientPhone" 
+                        name="patientPhone" 
+                        placeholder="Enter your phone number" 
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" name="previousPatient"> 
+                        I have visited this doctor before
+                    </label>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Note:</strong> You will receive a confirmation message with your queue number once the appointment is booked. Please arrive 10 minutes before your scheduled time.
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-calendar-check"></i> Confirm Booking
+                </button>
+
+                <button type="button" class="btn-submit" style="background: var(--gray); margin-top: 1rem;" onclick="window.location.href='doctor-list.html'">
+                    <i class="fas fa-arrow-left"></i> Back to Doctors
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

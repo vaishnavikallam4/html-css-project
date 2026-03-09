@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MediCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" onclick="checkLoginAndRedirect('doctor-list.html')">Doctors</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="form-container">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <i class="fas fa-sign-in-alt"></i>
+                <h2>Welcome Back</h2>
+                <p>Login to access your healthcare dashboard</p>
+            </div>
+            
+            <div id="alert-container"></div>
+
+            <!-- Login Type Selection -->
+            <div class="filter-buttons" style="justify-content: center; margin-bottom: 2rem;">
+                <button class="filter-btn active" onclick="switchLoginType('patient')">
+                    <i class="fas fa-user"></i> Patient Login
+                </button>
+                <button class="filter-btn" onclick="switchLoginType('admin')">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </button>
+            </div>
+            
+            <!-- Patient Login Form -->
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginId">
+                        <i class="fas fa-id-card"></i> <span id="loginIdLabel">Aadhaar Number / Email</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="loginId" 
+                        name="loginId" 
+                        placeholder="Enter your Aadhaar or Email" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter your password" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" name="remember"> Remember me
+                    </label>
+                    <a href="#" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <div class="form-footer">
+                Don't have an account? <a href="register.html">Register here</a>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0;">
+                <p style="color: var(--gray); margin-bottom: 1rem;">Quick Login (Demo)</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button onclick="demoLogin('patient')" style="padding: 0.5rem 1rem; background: #e0e7ff; color: var(--primary-color); border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+                        <i class="fas fa-user"></i> Patient Demo
+                    </button>
+                    <button onclick="demoLogin('admin')" style="padding: 0.5rem 1rem; background: #fce7f3; color: #be185d; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+                        <i class="fas fa-user-shield"></i> Admin Demo
+                    </button>
+                </div>
+                
+                <!-- Admin Credentials Info -->
+                <div style="margin-top: 2rem; padding: 1rem; background: #fef3c7; border-radius: 10px; border-left: 4px solid #f59e0b;">
+                    <p style="color: #92400e; font-weight: 600; margin-bottom: 0.5rem;">
+                        <i class="fas fa-key"></i> Admin Login Credentials
+                    </p>
+                    <div style="color: #78350f; font-size: 0.9rem; line-height: 1.8;">
+                        <strong>Username:</strong> admin<br>
+                        <strong>Password:</strong> admin123<br>
+                        <strong>Or Email:</strong> admin@medicare.com
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Doctor Appointment System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#" onclick="checkLoginAndRedirect('doctor-list.html')">Doctors</a></li>
+                <li><a href="#" onclick="checkLoginAndRedirect('#services')">Services</a></li>
+                <li><a href="#" onclick="checkLoginAndRedirect('#about')">About</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="register.html" class="btn-register">Register</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="text-gradient">Welcome to MediCare</span>
+                </h1>
+                <p class="hero-subtitle">Book Your Doctor Appointment Online - Fast, Easy & Secure</p>
+                <p class="hero-description">
+                    Skip the queues and book appointments with top doctors from the comfort of your home. 
+                    Track your medical history and manage your health efficiently.
+                </p>
+                <div class="hero-buttons">
+                    <a href="register.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                    <a href="#" onclick="checkLoginAndRedirect('doctor-list.html')" class="btn btn-secondary">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-user-md"></i>
+                        <h3>500+</h3>
+                        <p>Expert Doctors</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <h3>50,000+</h3>
+                        <p>Happy Patients</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-hospital"></i>
+                        <h3>100+</h3>
+                        <p>Specializations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="services" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose MediCare?</h2>
+            <p class="section-subtitle">Experience healthcare management like never before</p>
+            
+            <div class="features-grid">
+                <div class="feature-card" onclick="toggleFeatureDetails(this)">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Booking <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                    <p>Book appointments anytime, anywhere without waiting in long queues</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Book appointments 24 hours a day, 7 days a week</li>
+                            <li><i class="fas fa-check"></i> Instant confirmation and appointment scheduling</li>
+                            <li><i class="fas fa-check"></i> No need to call or wait in telephone queues</li>
+                            <li><i class="fas fa-check"></i> View real-time doctor availability</li>
+                            <li><i class="fas fa-check"></i> Reschedule or cancel appointments easily</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-card" onclick="toggleFeatureDetails(this)">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Aadhaar Secure <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                    <p>Secure authentication using Aadhaar ID for patient verification</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Government-verified Aadhaar authentication</li>
+                            <li><i class="fas fa-check"></i> Secure patient identity verification</li>
+                            <li><i class="fas fa-check"></i> Encrypted data transmission</li>
+                            <li><i class="fas fa-check"></i> Prevents identity fraud and misuse</li>
+                            <li><i class="fas fa-check"></i> HIPAA compliant security standards</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-card" onclick="toggleFeatureDetails(this)">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Digital Records <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                    <p>Access your medical reports and history anytime with ease</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Store all medical records digitally</li>
+                            <li><i class="fas fa-check"></i> Access reports from anywhere, anytime</li>
+                            <li><i class="fas fa-check"></i> Share records with doctors instantly</li>
+                            <li><i class="fas fa-check"></i> Track your complete medical history</li>
+                            <li><i class="fas fa-check"></i> Secure cloud storage with backup</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-card" onclick="toggleFeatureDetails(this)">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Reminders <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                    <p>Get timely notifications before your scheduled appointments</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Automated reminder notifications</li>
+                            <li><i class="fas fa-check"></i> Email and SMS alerts before appointments</li>
+                            <li><i class="fas fa-check"></i> Medication reminder alerts</li>
+                            <li><i class="fas fa-check"></i> Follow-up appointment reminders</li>
+                            <li><i class="fas fa-check"></i> Customizable notification preferences</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-card" onclick="toggleFeatureDetails(this)">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Easy Search <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                    <p>Find doctors by specialization quickly and conveniently</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Search by specialization or name</li>
+                            <li><i class="fas fa-check"></i> Filter by location and availability</li>
+                            <li><i class="fas fa-check"></i> View doctor ratings and reviews</li>
+                            <li><i class="fas fa-check"></i> Compare doctor qualifications</li>
+                            <li><i class="fas fa-check"></i> Advanced search filters</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="feature-card" onclick="toggleFeatureDetails(this)">
+                    <div class="feature-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Emergency Priority <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                    <p>Request priority appointments for urgent medical needs</p>
+                    <div class="feature-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Priority booking for emergencies</li>
+                            <li><i class="fas fa-check"></i> Fast-track appointment scheduling</li>
+                            <li><i class="fas fa-check"></i> 24/7 emergency support line</li>
+                            <li><i class="fas fa-check"></i> Direct connection to available doctors</li>
+                            <li><i class="fas fa-check"></i> Immediate notification to healthcare providers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Simple steps to book your appointment</p>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Register</h3>
+                    <p>Create your account using Aadhaar ID verification</p>
+                </div>
+                
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Find Doctor</h3>
+                    <p>Browse and search for available doctors by specialization</p>
+                </div>
+                
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Book Slot</h3>
+                    <p>Select your preferred date and time slot</p>
+                </div>
+                
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-hospital-user"></i>
+                    </div>
+                    <h3>Visit Doctor</h3>
+                    <p>Attend your appointment with your queue number</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About MediCare</h2>
+                    <p>MediCare is a cutting-edge digital healthcare platform designed to revolutionize the way patients book doctor appointments and manage their medical records.</p>
+                    <p>Our platform reduces hospital crowds, saves valuable time, and provides secure access to your complete medical history. With features like Aadhaar-based authentication, real-time doctor availability, and emergency appointment options, we ensure a seamless healthcare experience.</p>
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check-circle"></i> Reduces waiting time significantly</li>
+                        <li><i class="fas fa-check-circle"></i> Secure patient data storage</li>
+                        <li><i class="fas fa-check-circle"></i> Easy access to medical history</li>
+                        <li><i class="fas fa-check-circle"></i> Improved hospital management</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600" alt="Medical Care">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-heartbeat"></i> MediCare</h3>
+                    <p>Your trusted partner in healthcare management. Book appointments, manage records, and stay healthy.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#" onclick="checkLoginAndRedirect('doctor-list.html')">Doctors</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Online Booking</a></li>
+                        <li><a href="#">Medical Reports</a></li>
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">Health Records</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> info@medicare.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MediCare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

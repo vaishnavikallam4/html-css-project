@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - MediCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="patient-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="doctor-list.html">Find Doctors</a></li>
+                <li><a href="appointment-history.html">My Appointments</a></li>
+                <li><a href="upload-report.html">Reports</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Welcome back, <span id="patientName">Patient</span>! 👋</h1>
+                    <p class="dashboard-subtitle">Here's your health dashboard overview</p>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalAppointments">12</div>
+                    <div class="card-label">Total Appointments</div>
+                    <a href="appointment-history.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem; margin-top: 0.5rem; display: inline-block;">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="upcomingAppointments">2</div>
+                    <div class="card-label">Upcoming Appointments</div>
+                    <a href="book-appointment.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem; margin-top: 0.5rem; display: inline-block;">
+                        Book New <i class="fas fa-plus"></i>
+                    </a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalReports">8</div>
+                    <div class="card-label">Medical Reports</div>
+                    <a href="upload-report.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem; margin-top: 0.5rem; display: inline-block;">
+                        View Reports <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="doctorsConsulted">5</div>
+                    <div class="card-label">Doctors Consulted</div>
+                    <a href="doctor-list.html" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem; margin-top: 0.5rem; display: inline-block;">
+                        Find More <i class="fas fa-search"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div style="margin: 3rem 0;">
+                <h2 style="margin-bottom: 1.5rem; color: var(--dark);">
+                    <i class="fas fa-bolt"></i> Quick Actions
+                </h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card" style="cursor: pointer;" onclick="window.location.href='book-appointment.html'">
+                        <div class="card-icon" style="background: var(--gradient-primary); margin: 0 auto 1rem;">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Book Appointment</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Schedule a new appointment with a doctor</p>
+                    </div>
+
+                    <div class="dashboard-card" style="cursor: pointer;" onclick="window.location.href='upload-report.html'">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); margin: 0 auto 1rem;">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Upload Report</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Upload and manage your medical reports</p>
+                    </div>
+
+                    <div class="dashboard-card" style="cursor: pointer;" onclick="window.location.href='doctor-list.html'">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); margin: 0 auto 1rem;">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Find Doctors</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Search for doctors by specialization</p>
+                    </div>
+
+                    <div class="dashboard-card" style="cursor: pointer;" onclick="requestEmergency()">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); margin: 0 auto 1rem;">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Emergency</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Request priority emergency appointment</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Appointments -->
+            <div style="margin: 3rem 0;">
+                <h2 style="margin-bottom: 1.5rem; color: var(--dark);">
+                    <i class="fas fa-calendar-alt"></i> Upcoming Appointments
+                </h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Queue No.</th>
+                                <th>Doctor</th>
+                                <th>Specialization</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="upcomingAppointmentsTable">
+                            <tr>
+                                <td><strong>#Q-042</strong></td>
+                                <td>Dr. Rajesh Kumar</td>
+                                <td>Cardiologist</td>
+                                <td>March 12, 2026</td>
+                                <td>10:30 AM</td>
+                                <td><span class="badge badge-success">Confirmed</span></td>
+                                <td>
+                                    <button style="padding: 0.5rem 1rem; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>#Q-089</strong></td>
+                                <td>Dr. Priya Sharma</td>
+                                <td>Dentist</td>
+                                <td>March 15, 2026</td>
+                                <td>3:00 PM</td>
+                                <td><span class="badge badge-pending">Pending</span></td>
+                                <td>
+                                    <button style="padding: 0.5rem 1rem; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Medical Reports -->
+            <div style="margin: 3rem 0;">
+                <h2 style="margin-bottom: 1.5rem; color: var(--dark);">
+                    <i class="fas fa-file-medical-alt"></i> Recent Medical Reports
+                </h2>
+                <div class="dashboard-grid" id="reportsGrid">
+                    <!-- Reports will be loaded dynamically -->
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--gray);">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                        Loading your reports...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 MediCare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load patient-specific dashboard data on page load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadPatientDashboard);
+        } else {
+            loadPatientDashboard();
+        }
+    </script>
+</body>
+</html>

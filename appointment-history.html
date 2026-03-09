@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment History - MediCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="patient-dashboard.html">Dashboard</a></li>
+                <li><a href="doctor-list.html">Find Doctors</a></li>
+                <li><a href="appointment-history.html" class="active">My Appointments</a></li>
+                <li><a href="upload-report.html">Reports</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Appointment History -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">
+                    <i class="fas fa-history"></i> My Appointment History
+                </h1>
+                <p class="dashboard-subtitle">View and manage all your appointments</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterAppointments('all')">
+                    <i class="fas fa-th"></i> All Appointments
+                </button>
+                <button class="filter-btn" onclick="filterAppointments('upcoming')">
+                    <i class="fas fa-clock"></i> Upcoming
+                </button>
+                <button class="filter-btn" onclick="filterAppointments('completed')">
+                    <i class="fas fa-check-circle"></i> Completed
+                </button>
+                <button class="filter-btn" onclick="filterAppointments('cancelled')">
+                    <i class="fas fa-times-circle"></i> Cancelled
+                </button>
+            </div>
+
+            <!-- Appointments Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Queue No.</th>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Date & Time</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTableBody">
+                        <tr data-status="upcoming">
+                            <td><strong>#Q-042</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-user-md" style="color: var(--primary-color);"></i>
+                                    <div>
+                                        <div style="font-weight: 600;">Dr. Rajesh Kumar</div>
+                                        <div style="font-size: 0.85rem; color: var(--gray);">15 years exp.</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Cardiologist</td>
+                            <td>
+                                <div>March 12, 2026</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">10:30 AM</div>
+                            </td>
+                            <td>Regular</td>
+                            <td><span class="badge badge-success">Confirmed</span></td>
+                            <td>
+                                <button onclick="viewDetails('Q-042')" style="padding: 0.4rem 0.8rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button onclick="cancelAppointment('Q-042')" style="padding: 0.4rem 0.8rem; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-status="upcoming">
+                            <td><strong>#Q-089</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-user-md" style="color: var(--primary-color);"></i>
+                                    <div>
+                                        <div style="font-weight: 600;">Dr. Priya Sharma</div>
+                                        <div style="font-size: 0.85rem; color: var(--gray);">10 years exp.</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Dentist</td>
+                            <td>
+                                <div>March 15, 2026</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">3:00 PM</div>
+                            </td>
+                            <td>Follow-up</td>
+                            <td><span class="badge badge-pending">Pending</span></td>
+                            <td>
+                                <button onclick="viewDetails('Q-089')" style="padding: 0.4rem 0.8rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button onclick="cancelAppointment('Q-089')" style="padding: 0.4rem 0.8rem; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-status="completed">
+                            <td><strong>#Q-015</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-user-md" style="color: var(--primary-color);"></i>
+                                    <div>
+                                        <div style="font-weight: 600;">Dr. Amit Patel</div>
+                                        <div style="font-size: 0.85rem; color: var(--gray);">12 years exp.</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Neurologist</td>
+                            <td>
+                                <div>March 5, 2026</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">11:00 AM</div>
+                            </td>
+                            <td>Regular</td>
+                            <td><span class="badge badge-success">Completed</span></td>
+                            <td>
+                                <button onclick="viewDetails('Q-015')" style="padding: 0.4rem 0.8rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button onclick="bookAgain('Dr. Amit Patel')" style="padding: 0.4rem 0.8rem; background: var(--success-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                    <i class="fas fa-redo"></i> Book Again
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-status="completed">
+                            <td><strong>#Q-234</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-user-md" style="color: var(--primary-color);"></i>
+                                    <div>
+                                        <div style="font-weight: 600;">Dr. Sneha Reddy</div>
+                                        <div style="font-size: 0.85rem; color: var(--gray);">8 years exp.</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Dermatologist</td>
+                            <td>
+                                <div>February 28, 2026</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">2:00 PM</div>
+                            </td>
+                            <td>Regular</td>
+                            <td><span class="badge badge-success">Completed</span></td>
+                            <td>
+                                <button onclick="viewDetails('Q-234')" style="padding: 0.4rem 0.8rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button onclick="bookAgain('Dr. Sneha Reddy')" style="padding: 0.4rem 0.8rem; background: var(--success-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                    <i class="fas fa-redo"></i> Book Again
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-status="cancelled">
+                            <td><strong>#Q-156</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-user-md" style="color: var(--primary-color);"></i>
+                                    <div>
+                                        <div style="font-weight: 600;">Dr. Vikram Singh</div>
+                                        <div style="font-size: 0.85rem; color: var(--gray);">18 years exp.</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Orthopedic</td>
+                            <td>
+                                <div>February 20, 2026</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">4:30 PM</div>
+                            </td>
+                            <td>Regular</td>
+                            <td><span class="badge badge-cancelled">Cancelled</span></td>
+                            <td>
+                                <button onclick="viewDetails('Q-156')" style="padding: 0.4rem 0.8rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button onclick="bookAgain('Dr. Vikram Singh')" style="padding: 0.4rem 0.8rem; background: var(--success-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                    <i class="fas fa-redo"></i> Book Again
+                                </button>
+                            </td>
+                        </tr>
+                        <tr data-status="upcoming">
+                            <td><strong>#Q-301</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="fas fa-user-md" style="color: var(--primary-color);"></i>
+                                    <div>
+                                        <div style="font-weight: 600;">Dr. Sunita Verma</div>
+                                        <div style="font-size: 0.85rem; color: var(--gray);">14 years exp.</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Pediatrician</td>
+                            <td>
+                                <div>March 20, 2026</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">9:00 AM</div>
+                            </td>
+                            <td><span class="badge badge-emergency">Emergency</span></td>
+                            <td><span class="badge badge-success">Confirmed</span></td>
+                            <td>
+                                <button onclick="viewDetails('Q-301')" style="padding: 0.4rem 0.8rem; background: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button onclick="cancelAppointment('Q-301')" style="padding: 0.4rem 0.8rem; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Statistics -->
+            <div style="margin-top: 3rem;">
+                <h2 style="margin-bottom: 1.5rem; color: var(--dark);">
+                    <i class="fas fa-chart-bar"></i> Appointment Statistics
+                </h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="card-value">12</div>
+                        <div class="card-label">Total Appointments</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-value">3</div>
+                        <div class="card-label">Upcoming</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-value">8</div>
+                        <div class="card-label">Completed</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="card-value">1</div>
+                        <div class="card-label">Cancelled</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 MediCare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load patient-specific appointments on page load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadAppointmentHistory);
+        } else {
+            loadAppointmentHistory();
+        }
+    </script>
+</body>
+</html>

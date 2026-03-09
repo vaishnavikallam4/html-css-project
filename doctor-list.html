@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors - MediCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctor-list.html" class="active">Doctors</a></li>
+                <li><a href="patient-dashboard.html">Dashboard</a></li>
+                <li><a href="#" onclick="logout()" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Doctors Section -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Find the Right Doctor</h1>
+                <p class="dashboard-subtitle">Browse our list of experienced and qualified doctors</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="searchDoctors" 
+                    placeholder="Search by doctor name or specialization..."
+                    onkeyup="filterDoctors()"
+                >
+                <i class="fas fa-search"></i>
+            </div>
+
+            <!-- Specialization Filter -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterBySpecialization('all')">
+                    <i class="fas fa-th"></i> All Doctors
+                </button>
+                <button class="filter-btn" onclick="filterBySpecialization('Cardiologist')">
+                    <i class="fas fa-heartbeat"></i> Cardiologist
+                </button>
+                <button class="filter-btn" onclick="filterBySpecialization('Dentist')">
+                    <i class="fas fa-tooth"></i> Dentist
+                </button>
+                <button class="filter-btn" onclick="filterBySpecialization('Neurologist')">
+                    <i class="fas fa-brain"></i> Neurologist
+                </button>
+                <button class="filter-btn" onclick="filterBySpecialization('Dermatologist')">
+                    <i class="fas fa-hand-sparkles"></i> Dermatologist
+                </button>
+                <button class="filter-btn" onclick="filterBySpecialization('Pediatrician')">
+                    <i class="fas fa-baby"></i> Pediatrician
+                </button>
+                <button class="filter-btn" onclick="filterBySpecialization('Orthopedic')">
+                    <i class="fas fa-bone"></i> Orthopedic
+                </button>
+            </div>
+
+            <!-- Doctors Grid -->
+            <div class="doctor-grid" id="doctorGrid">
+                <!-- Doctor Card 1 -->
+                <div class="doctor-card" data-specialty="Cardiologist">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400" alt="Doctor" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Rajesh Kumar</h3>
+                        <p class="doctor-specialty">Cardiologist</p>
+                        <ul class="doctor-details">
+                            <li><i class="fas fa-graduation-cap"></i> MBBS, MD - Cardiology</li>
+                            <li><i class="fas fa-award"></i> 15 years experience</li>
+                            <li><i class="fas fa-star"></i> Rating: 4.8/5 (250 reviews)</li>
+                            <li><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 5:00 PM</li>
+                            <li><i class="fas fa-rupee-sign"></i> Consultation: ₹800</li>
+                        </ul>
+                        <button class="btn-book" onclick="bookAppointment('Dr. Rajesh Kumar', 'Cardiologist')">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Doctor Card 2 -->
+                <div class="doctor-card" data-specialty="Dentist">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400" alt="Doctor" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Priya Sharma</h3>
+                        <p class="doctor-specialty">Dentist</p>
+                        <ul class="doctor-details">
+                            <li><i class="fas fa-graduation-cap"></i> BDS, MDS - Dental Surgery</li>
+                            <li><i class="fas fa-award"></i> 10 years experience</li>
+                            <li><i class="fas fa-star"></i> Rating: 4.9/5 (180 reviews)</li>
+                            <li><i class="fas fa-clock"></i> Mon-Sat: 10:00 AM - 6:00 PM</li>
+                            <li><i class="fas fa-rupee-sign"></i> Consultation: ₹600</li>
+                        </ul>
+                        <button class="btn-book" onclick="bookAppointment('Dr. Priya Sharma', 'Dentist')">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Doctor Card 3 -->
+                <div class="doctor-card" data-specialty="Neurologist">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400" alt="Doctor" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Amit Patel</h3>
+                        <p class="doctor-specialty">Neurologist</p>
+                        <ul class="doctor-details">
+                            <li><i class="fas fa-graduation-cap"></i> MBBS, DM - Neurology</li>
+                            <li><i class="fas fa-award"></i> 12 years experience</li>
+                            <li><i class="fas fa-star"></i> Rating: 4.7/5 (200 reviews)</li>
+                            <li><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 4:00 PM</li>
+                            <li><i class="fas fa-rupee-sign"></i> Consultation: ₹1000</li>
+                        </ul>
+                        <button class="btn-book" onclick="bookAppointment('Dr. Amit Patel', 'Neurologist')">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Doctor Card 4 -->
+                <div class="doctor-card" data-specialty="Dermatologist">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400" alt="Doctor" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Sneha Reddy</h3>
+                        <p class="doctor-specialty">Dermatologist</p>
+                        <ul class="doctor-details">
+                            <li><i class="fas fa-graduation-cap"></i> MBBS, MD - Dermatology</li>
+                            <li><i class="fas fa-award"></i> 8 years experience</li>
+                            <li><i class="fas fa-star"></i> Rating: 4.8/5 (160 reviews)</li>
+                            <li><i class="fas fa-clock"></i> Mon-Sat: 11:00 AM - 7:00 PM</li>
+                            <li><i class="fas fa-rupee-sign"></i> Consultation: ₹700</li>
+                        </ul>
+                        <button class="btn-book" onclick="bookAppointment('Dr. Sneha Reddy', 'Dermatologist')">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Doctor Card 5 -->
+                <div class="doctor-card" data-specialty="Pediatrician">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400" alt="Doctor" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Sunita Verma</h3>
+                        <p class="doctor-specialty">Pediatrician</p>
+                        <ul class="doctor-details">
+                            <li><i class="fas fa-graduation-cap"></i> MBBS, MD - Pediatrics</li>
+                            <li><i class="fas fa-award"></i> 14 years experience</li>
+                            <li><i class="fas fa-star"></i> Rating: 4.9/5 (300 reviews)</li>
+                            <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 2:00 PM</li>
+                            <li><i class="fas fa-rupee-sign"></i> Consultation: ₹650</li>
+                        </ul>
+                        <button class="btn-book" onclick="bookAppointment('Dr. Sunita Verma', 'Pediatrician')">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Doctor Card 6 -->
+                <div class="doctor-card" data-specialty="Orthopedic">
+                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400" alt="Doctor" class="doctor-image">
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Vikram Singh</h3>
+                        <p class="doctor-specialty">Orthopedic Surgeon</p>
+                        <ul class="doctor-details">
+                            <li><i class="fas fa-graduation-cap"></i> MBBS, MS - Orthopedics</li>
+                            <li><i class="fas fa-award"></i> 18 years experience</li>
+                            <li><i class="fas fa-star"></i> Rating: 4.7/5 (220 reviews)</li>
+                            <li><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 5:00 PM</li>
+                            <li><i class="fas fa-rupee-sign"></i> Consultation: ₹900</li>
+                        </ul>
+                        <button class="btn-book" onclick="bookAppointment('Dr. Vikram Singh', 'Orthopedic')">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-heartbeat"></i> MediCare</h3>
+                    <p>Your trusted partner in healthcare management.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctor-list.html">Doctors</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MediCare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
